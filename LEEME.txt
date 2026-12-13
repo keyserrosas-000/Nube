@@ -1,0 +1,24 @@
+NUBE EN GITHUB PAGES (gratis) - Solo la tienda para tus clientes
+
+Archivos
+- index.html      La tienda (lo que ven tus clientes).
+- catalogo.json   Tus productos, precios, stock, tu WhatsApp y el estado de los pedidos. Lo genera tu panel.
+
+SUBIR LA TIENDA POR PRIMERA VEZ
+1) Crea una cuenta gratis en github.com.
+2) Pulsa "+" (arriba a la derecha) -> New repository. Nombre: nube (o el que quieras). Déjalo en Public. Pulsa Create repository.
+3) En el repositorio: "uploading an existing file" (o Add file -> Upload files). Arrastra index.html y catalogo.json. Pulsa Commit changes.
+4) Settings -> Pages. En "Build and deployment": Source = "Deploy from a branch", Branch = main, carpeta "/ (root)". Pulsa Save.
+5) Espera 1 o 2 minutos. Arriba de esa misma página aparecerá tu enlace: https://TU-USUARIO.github.io/nube/
+   Ese es el enlace que compartes con tus clientes. No necesitan ninguna cuenta.
+
+ACTUALIZAR PRODUCTOS, PRECIOS, STOCK O ESTADOS DE PEDIDO
+1) En tu panel (Resumen -> "Publicar mi tienda") pulsa "Descargar catalogo.json".
+2) En tu repositorio de GitHub: Add file -> Upload files, arrastra el nuevo catalogo.json (reemplaza al anterior) y Commit changes.
+3) En 1 o 2 minutos tus clientes ven los cambios, sin recargar nada de más.
+(Desde el celular funciona igual: entra a github.com, abre tu repositorio y sube el archivo.)
+
+IMPORTANTE
+- El repositorio debe ser Public para usar GitHub Pages gratis. Cualquiera podría ver catalogo.json: contiene precios, stock y tu WhatsApp (nunca tus costos, ventas ni datos de clientes).
+- Los pedidos llegan a tu WhatsApp. Los registras en tu panel con "Pegar y registrar" (sección Transporte).
+- Para que un cliente vea el estado de su envío, sube el catalogo.json actualizado después de cambiar el estado en tu panel.

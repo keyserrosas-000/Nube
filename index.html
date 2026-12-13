@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nube</title>
+<meta name="description" content="Tienda en línea: elige tus productos, haz tu pedido por WhatsApp y sigue tu envío.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>html,body{margin:0}</style></head><body>
+<div id="host"></div>
+<template id="t"><style>:host{display:block;--bg:#f7f0e7;--bg2:#efe3d3;--surf:#fffaf4;--ink:#3a2a20;--mut:#8a7565;--line:#e8dac9;--acc:#8b5e3c;--acc2:#f1e5d6;--onacc:#fffaf4;--latte:#c9a27e;--sand:#e3cfb5;--ok:#5f7a4f;--warn:#a8691a;--bad:#a8442f;box-sizing:border-box;padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:host{--bg:#1d1510;--bg2:#2a1d15;--surf:#2a1f18;--ink:#f3e8dc;--mut:#b9a493;--line:#3d2e24;--acc:#c8966a;--acc2:#3a2a1f;--onacc:#1d1510;--latte:#8b5e3c;--sand:#4a3527;--ok:#9bbf84;--warn:#e6b35a;--bad:#e58a76;color-scheme:dark}}
+*{box-sizing:border-box}
+.wrap{min-height:100vh;background:var(--bg);color:var(--ink);font:16px/1.5 'DM Sans',system-ui,sans-serif}
+h1,h2,h3,.brand,.pr,.nm{font-family:'Cormorant Garamond',Georgia,serif}
+button{font:inherit;cursor:pointer;color:inherit}
+input,textarea,select{font:inherit;color:var(--ink);background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:10px 14px;width:100%}
+.top{position:sticky;top:0;z-index:5;display:flex;gap:14px;align-items:center;padding:calc(12px + env(safe-area-inset-top,0px)) 22px 12px;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.brand{font-size:28px;font-weight:700;letter-spacing:.02em;white-space:nowrap}
+.top input{flex:1;min-width:0;border-radius:99px;max-width:420px;margin:0 auto}
+.btn{border:1px solid var(--acc);background:transparent;color:var(--acc);padding:10px 20px;border-radius:99px;font-weight:600;transition:.2s}
+.btn:hover{background:var(--acc2)}.btn.p{background:var(--acc);color:var(--onacc)}.btn.p:hover{filter:brightness(1.1)}
+.btn:disabled{opacity:.45;cursor:not-allowed}.wide{width:100%;margin-top:10px}
+.cartb{display:flex;gap:8px;align-items:center;background:var(--acc);color:var(--onacc);border-color:var(--acc)}
+.cartb b{background:var(--onacc);color:var(--acc);border-radius:99px;min-width:22px;padding:0 6px;text-align:center;font-size:13px}
+.bump{animation:bump .5s}@keyframes bump{30%{transform:scale(1.14)}60%{transform:scale(.96)}}
+.hero{position:relative;overflow:hidden;margin:22px auto 10px;width:calc(100% - 44px);max-width:1080px;border-radius:32px;padding:clamp(34px,6vw,72px);background:linear-gradient(135deg,var(--acc2),var(--bg2))}
+.hc{position:relative;z-index:1;max-width:560px}
+.eyebrow{text-transform:uppercase;letter-spacing:.22em;font-size:12px;color:var(--acc);font-weight:700}
+.hero h1{font-size:clamp(46px,9vw,92px);line-height:.95;margin:10px 0 14px;font-weight:700}
+.hero p{margin:0 0 22px;color:var(--mut);font-size:18px}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.perks{list-style:none;display:flex;gap:8px;flex-wrap:wrap;padding:0;margin:26px 0 0}
+.perks li{font-size:13px;padding:5px 12px;border-radius:99px;background:color-mix(in srgb,var(--surf) 70%,transparent);border:1px solid var(--line)}
+.deco i{position:absolute;border-radius:50%;animation:fl 9s ease-in-out infinite}
+.deco i:nth-child(1){width:300px;height:300px;right:-60px;top:-70px;background:radial-gradient(circle at 30% 30%,var(--latte),transparent 70%);opacity:.7}
+.deco i:nth-child(2){width:200px;height:200px;right:150px;bottom:-80px;background:radial-gradient(circle,var(--sand),transparent 70%);animation-delay:-3s}
+.deco i:nth-child(3){width:110px;height:110px;right:70px;top:46%;background:var(--acc);opacity:.18;animation-delay:-6s}
+@keyframes fl{50%{transform:translateY(-18px)}}
+main{max-width:1080px;margin:0 auto;padding:0 22px 40px}
+.bar2{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:22px 0 4px}
+.bar2 select{width:auto;border-radius:99px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--surf);padding:8px 18px;border-radius:99px;font-weight:500;transition:.2s}
+.chip:hover{border-color:var(--acc)}.chip.on{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
+.sh{font-size:34px;margin:34px 0 14px;display:flex;align-items:baseline;gap:10px;font-weight:600}
+.sh small{font:500 13px 'DM Sans',sans-serif;color:var(--mut)}
+.pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px}
+.pc{background:var(--surf);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s}
+.pc:hover{transform:translateY(-6px);box-shadow:0 22px 40px -22px rgba(90,60,35,.5)}
+.pc.new{animation:up .6s both;animation-delay:calc(var(--i)*70ms)}
+@keyframes up{from{opacity:0;transform:translateY(18px)}}
+.im{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--sand);cursor:zoom-in}
+.im img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s}
+.pc:hover .im img{transform:scale(1.07)}
+.ph{height:100%;display:grid;place-items:center;font:700 96px 'Cormorant Garamond',serif;color:var(--acc);background:linear-gradient(160deg,var(--sand),var(--acc2))}
+.pc.out .im img,.pc.out .ph{filter:grayscale(.8);opacity:.55}
+.bg{position:absolute;top:12px;left:12px;font-size:12px;font-weight:700;padding:4px 12px;border-radius:99px;background:var(--surf);color:var(--warn)}
+.bg.out{color:var(--bad)}
+.hrt{position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:50%;border:0;background:var(--surf);color:var(--mut);font-size:17px;display:grid;place-items:center;transition:.2s}
+.hrt:hover{transform:scale(1.12)}.hrt.on{color:#c0392b}
+.qk{position:absolute;left:12px;right:12px;bottom:12px;text-align:center;padding:9px;border-radius:99px;background:var(--surf);font-size:14px;font-weight:600;opacity:0;transform:translateY(8px);transition:.3s}
+.pc:hover .qk{opacity:1;transform:none}
+.bd{padding:14px 16px 16px;display:flex;flex-direction:column;gap:2px}
+.ct{font-size:12px;text-transform:uppercase;letter-spacing:.14em;color:var(--mut)}
+.nm{font-size:22px;font-weight:600;line-height:1.15}
+.rw{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.pr{font-size:24px;font-weight:700;color:var(--acc)}
+.add{border:0;background:var(--acc);color:var(--onacc);padding:8px 16px;border-radius:99px;font-weight:600;font-size:14px;transition:.2s}
+.add:hover{transform:scale(1.05)}.add:disabled{background:var(--line);color:var(--mut);cursor:not-allowed;transform:none}
+.mut{color:var(--mut)}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:20px;padding:16px;margin-top:12px}
+.tag{padding:3px 12px;border-radius:99px;font-size:12px;font-weight:700;background:var(--acc2);color:var(--ok)}.tag.low{color:var(--warn)}
+.row{display:flex;gap:10px}.row input{flex:1;border-radius:99px}
+#tk h2{font-size:34px;margin:40px 0 12px;font-weight:600}
+.oh{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.trk{position:relative;margin:56px 42px 50px;height:8px}
+.road{height:8px;border-radius:4px;background:var(--line);overflow:hidden}.fill{height:100%;background:var(--acc);transition:width .6s}
+.nd{position:absolute;top:50%;width:16px;height:16px;border-radius:50%;background:var(--surf);border:3px solid var(--line);transform:translate(-50%,-50%)}.nd.on{border-color:var(--acc);background:var(--acc)}
+.lb{position:absolute;top:18px;width:70px;transform:translateX(-50%);font-size:12px;line-height:1.2;text-align:center;color:var(--mut)}
+.truck{position:absolute;bottom:7px;transform:translateX(-50%);line-height:0}
+.ft{text-align:center;padding:34px 20px 40px;color:var(--mut);border-top:1px solid var(--line);font-size:14px}
+.ft b{font:700 22px 'Cormorant Garamond',serif;color:var(--ink);display:block}.ft a{color:var(--acc);font-weight:600}
+.bk{display:none;position:fixed;inset:0;background:rgba(40,24,12,.5);z-index:9;backdrop-filter:blur(2px)}.bk.on{display:block}
+.drw{position:fixed;top:0;right:0;bottom:0;width:min(440px,100vw);background:var(--bg);z-index:10;padding:calc(16px + env(safe-area-inset-top,0px)) 20px calc(16px + env(safe-area-inset-bottom,0px));overflow:auto;transform:translateX(105%);transition:transform .3s}
+.drw.on{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font:700 28px 'Cormorant Garamond',serif}
+.it{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.it>span:nth-child(2){flex:1}
+.it img,.it .tn{width:48px;height:48px;border-radius:12px;object-fit:cover;background:var(--sand);display:grid;place-items:center;font-weight:700}
+.q,.q2{display:inline-flex;gap:10px;align-items:center}
+.q button,.q2 button{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--surf)}
+.fm{display:grid;gap:8px;margin:14px 0}.fm label{font-size:13px;color:var(--mut)}
+.qv{position:fixed;inset:0;display:none;place-items:center;z-index:11;padding:16px}.qv.on{display:grid}
+.qb{background:var(--surf);border-radius:28px;max-width:780px;width:100%;display:grid;grid-template-columns:1fr 1fr;overflow:hidden;max-height:92vh;animation:up .35s both}
+.qi{background:var(--sand);min-height:320px}.qi img{width:100%;height:100%;object-fit:cover;display:block}
+.qt{padding:26px;overflow:auto}.qt h3{font-size:36px;margin:4px 0;line-height:1}.pr.big{font-size:32px}
+.x{border:0;background:none;color:var(--mut);float:right}
+.q2{margin:10px 0}.q2 b{min-width:24px;text-align:center}
+.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);opacity:0;pointer-events:none;z-index:12;display:flex;gap:14px;align-items:center;background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:99px;transition:.35s;box-shadow:0 14px 30px -10px rgba(0,0,0,.4)}
+.toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}.toast button{border:0;background:none;color:var(--latte);font-weight:700;text-decoration:underline}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media(max-width:640px){.qb{grid-template-columns:1fr}.qi{min-height:240px;max-height:300px}.top input{display:none}.top{justify-content:space-between}.deco{display:none}}
+</style><div class="wrap"><header class="top"><div class="brand" id="bn"></div><input id="q" type="search" placeholder="Buscar en la tienda" aria-label="Buscar productos"><button class="btn cartb" data-a="cart" aria-label="Abrir carrito">Carrito <b id="cc">0</b></button></header>
+<section class="hero"><div class="hc"><span class="eyebrow">Hecho para ti</span><h1 id="hn"></h1><p>Elige tus productos, envía el pedido por WhatsApp y sigue el camión hasta tu puerta.</p><div class="cta"><button class="btn p" data-a="go">Ver productos</button><button class="btn" data-a="gotrack">Seguir mi pedido</button></div><ul class="perks"><li>Stock al día</li><li>Pedido por WhatsApp</li><li>Seguimiento del envío</li></ul></div><div class="deco" aria-hidden="true"><i></i><i></i><i></i></div></section>
+<main><div class="bar2"><div id="chips" class="chips"></div><select id="so" aria-label="Ordenar"><option value="">Ordenar por</option><option value="lo">Menor precio</option><option value="hi">Mayor precio</option><option value="az">Nombre A-Z</option></select></div><div id="grid"></div>
+<section id="tk"><h2>Sigue tu pedido</h2><div class="row"><input id="tc" placeholder="Tu código, por ejemplo PED-10234" aria-label="Código de pedido"><button class="btn p" data-a="track">Buscar</button></div><div id="mine"></div></section></main>
+<footer class="ft" id="ft"></footer>
+<div class="bk" id="bk" data-a="close"></div><aside class="drw" id="drw" aria-label="Carrito"></aside><div class="qv" id="qv"></div><div class="toast" id="ts" role="status"></div>
+</div></template>
+<script>
+const root=document.getElementById('host').attachShadow({mode:'open'});root.appendChild(document.getElementById('t').content.cloneNode(true));
+(function(root){
+const D={name:'Nube',wa:'',products:[],orders:[]};
+const ST=['Preparando','En almacén','En camino','En reparto','Entregado'];
+const $=s=>root.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>'S/ '+(+n||0).toLocaleString('es-PE',{minimumFractionDigits:2,maximumFractionDigits:2});
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let cart=ls.get('nube-cart',{}),cat='Todos',q='',so='',fav=ls.get('nube-fav',[]),F=ls.get('tienda-cli',{n:'',t:'',a:'',x:''}),mineList=ls.get('tienda-mis',[]),done=null,looked=null,qvId=null,qvN=1,tt=null;
+const seen=new Set();
+const TRUCK=ok=>`<svg viewBox="0 0 64 36" width="56" aria-hidden="true"><rect x="2" y="3" width="38" height="23" rx="3" fill="${ok?'var(--ok)':'var(--acc)'}"/><path d="M42 10h10l9 9v7H42z" fill="${ok?'var(--ok)':'var(--acc)'}" opacity=".85"/><path d="M45 13h6l5 6H45z" fill="var(--surf)"/><circle cx="14" cy="29" r="5" fill="var(--ink)"/><circle cx="50" cy="29" r="5" fill="var(--ink)"/><circle cx="14" cy="29" r="2" fill="var(--surf)"/><circle cx="50" cy="29" r="2" fill="var(--surf)"/></svg>`;
+const P=id=>D.products.find(p=>p.id===id);
+const items=()=>Object.keys(cart).map(id=>{const p=P(id);return p&&p.stock>0?{p,n:Math.min(cart[id],p.stock)}:null}).filter(Boolean);
+const total=()=>items().reduce((s,i)=>s+i.n*i.p.price,0);
+const count=()=>items().reduce((s,i)=>s+i.n,0);
+const thumb=p=>p.img?`<img src="${esc(p.img)}" alt="">`:`<span class="tn">${esc(p.name[0])}</span>`;
+
+function track(o,when){const p=o.st*25,ok=o.st===4;
+ return `<div class="card"><div class="oh"><div><b>${esc(o.code)}</b> <span class="mut">${esc(when||o.date||'')}</span></div><span class="tag ${ok?'':'low'}">${ST[o.st]}</span></div>
+ <div class="trk"><div class="road"><div class="fill" style="width:${p}%"></div></div>${ST.map((s,i)=>`<i class="nd ${i<=o.st?'on':''}" style="left:${i*25}%"></i><span class="lb" style="left:${i*25}%">${s}</span>`).join('')}<div class="truck" style="left:${p}%">${TRUCK(ok)}</div></div></div>`}
+function toast(m){const t=$('#ts');t.innerHTML=`<span>${esc(m)}</span><button data-a="cart">Ver carrito</button>`;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2800)}
+function bump(){const b=$('.cartb');b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump')}
+function card(p,i){const out=p.stock<=0,low=!out&&p.stock<=p.min,inc=cart[p.id]||0,f=fav.includes(p.id);
+ return `<article class="pc ${out?'out':''} ${seen.has(p.id)?'':'new'}" style="--i:${i%8}"><div class="im" data-a="qv" data-id="${p.id}">${p.img?`<img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy">`:`<div class="ph">${esc(p.name[0])}</div>`}${out?'<span class="bg out">Sin stock</span>':low?`<span class="bg">Quedan ${p.stock}</span>`:''}<button class="hrt ${f?'on':''}" data-a="fav" data-id="${p.id}" aria-label="Favorito">♥</button><span class="qk">Vista rápida</span></div>
+ <div class="bd"><span class="ct">${esc(p.cat||'Otros')}</span><b class="nm">${esc(p.name)}</b><div class="rw"><span class="pr">${money(p.price)}</span><button class="add" data-a="add" data-id="${p.id}" ${out||inc>=p.stock?'disabled':''}>${out?'Agotado':inc>=p.stock?'Máximo':'+ Agregar'}</button></div></div></article>`}
+function shop(){
+ ls.set('nube-cart',cart);
+ $('#bn').textContent=D.name;$('#hn').textContent=D.name;document.title=D.name;$('#cc').textContent=count();
+ const cats=[...new Set(D.products.map(p=>p.cat||'Otros'))],FV='♥ Favoritos';
+ const tabs=['Todos',...(fav.length?[FV]:[]),...cats];if(!tabs.includes(cat))cat='Todos';
+ $('#chips').innerHTML=tabs.map(c=>`<button class="chip ${c===cat?'on':''}" data-a="cat" data-c="${esc(c)}">${esc(c)}</button>`).join('');
+ const list=D.products.filter(p=>(p.name+(p.cat||'')).toLowerCase().includes(q.toLowerCase()));
+ if(so==='lo')list.sort((a,b)=>a.price-b.price);else if(so==='hi')list.sort((a,b)=>b.price-a.price);else if(so==='az')list.sort((a,b)=>a.name.localeCompare(b.name));
+ const secs=cat===FV?[['Tus favoritos',list.filter(p=>fav.includes(p.id))]]:cats.filter(c=>cat==='Todos'||c===cat).map(c=>[c,list.filter(p=>(p.cat||'Otros')===c)]);
+ $('#grid').innerHTML=secs.filter(s=>s[1].length).map(([c,L])=>`<h2 class="sh">${esc(c)}<small>${L.length} ${L.length===1?'producto':'productos'}</small></h2><div class="pg">${L.map(card).join('')}</div>`).join('')||'<p class="mut">No encontramos productos con esa búsqueda.</p>';
+ D.products.forEach(p=>seen.add(p.id));
+ $('#ft').innerHTML=`<b>${esc(D.name)}</b>${D.wa?`<a href="https://wa.me/${esc(D.wa)}" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>`:'Pedidos y consultas por WhatsApp'}`;
+ mine();
+}
+function mine(){
+ let h='';
+ if(looked)h+=looked.o?track(looked.o):`<div class="card">No encontramos el código ${esc(looked.c)}. Si lo acabas de enviar, la tienda lo registrará en breve.</div>`;
+ mineList.forEach(m=>{if(looked&&looked.c===m.code)return;const o=D.orders.find(x=>x.code===m.code);h+=o?track(o):`<div class="card"><b>${esc(m.code)}</b> <span class="mut">${esc(m.date)}</span><div class="mut">Enviado. Esperando confirmación de la tienda.</div><button class="btn" style="margin-top:8px;padding:5px 14px" data-a="rmm" data-code="${esc(m.code)}">Quitar de mi lista</button></div>`});
+ $('#mine').innerHTML=h;
+}
+function qvr(){const p=P(qvId),el=$('#qv');if(!p){el.classList.remove('on');return}
+ const out=p.stock<=0,max=Math.max(0,p.stock-(cart[p.id]||0));if(qvN>max)qvN=Math.max(1,max);const f=fav.includes(p.id);
+ el.innerHTML=`<div class="qb" role="dialog" aria-label="${esc(p.name)}"><div class="qi">${p.img?`<img src="${esc(p.img)}" alt="${esc(p.name)}">`:`<div class="ph">${esc(p.name[0])}</div>`}</div><div class="qt"><button class="x" data-a="close">Cerrar ✕</button><span class="ct">${esc(p.cat||'Otros')}</span><h3>${esc(p.name)}</h3><div class="pr big">${money(p.price)}</div>
+ <p class="mut">${out?'Sin stock por ahora.':p.stock<=p.min?'Quedan pocas unidades: '+p.stock+'.':'Disponible para envío.'}</p>
+ ${out?'':`<div class="q2"><button data-a="qdec" aria-label="Menos">−</button><b>${qvN}</b><button data-a="qinc" aria-label="Más" ${qvN>=max?'disabled':''}>+</button></div><button class="btn p wide" data-a="qadd" ${max<1?'disabled':''}>${max<1?'Ya tienes el máximo en el carrito':'Agregar · '+money(qvN*p.price)}</button>`}
+ <button class="btn wide" data-a="fav" data-id="${p.id}">${f?'Quitar de favoritos':'Guardar en favoritos'} ♥</button></div></div>`}
+function drw(){
+ let h=`<div class="dh"><span>${done?'Pedido enviado':'Tu carrito'}</span><button class="btn" data-a="close">Cerrar</button></div>`;
+ if(done){h+=`<p>Tu código es <b>${esc(done.code)}</b>. Guárdalo: con él sigues tu pedido en esta página.</p><p class="mut">Envía el mensaje por WhatsApp para que la tienda confirme tu pedido.</p>
+  ${done.url?`<p><a class="btn p" style="display:inline-block;text-decoration:none" href="${esc(done.url)}" target="_blank" rel="noopener">Abrir WhatsApp</a></p>`:`<p class="mut">Copia este mensaje y envíalo a la tienda:</p><textarea readonly rows="8">${esc(done.text)}</textarea>`}
+  <button class="btn" data-a="seeorder">Seguir mi pedido</button>`}
+ else if(!items().length)h+='<p class="mut">Tu carrito está vacío. Agrega productos para empezar.</p>';
+ else{h+=items().map(({p,n})=>`<div class="it">${thumb(p)}<span>${esc(p.name)}<br><small class="mut">${money(p.price)}</small></span><span class="q"><button data-a="dec" data-id="${p.id}" aria-label="Quitar uno">−</button>${n}<button data-a="inc" data-id="${p.id}" aria-label="Agregar uno" ${n>=p.stock?'disabled':''}>+</button></span><b>${money(n*p.price)}</b></div>`).join('')+
+  `<p style="font-size:22px;text-align:right">Total <b class="pr">${money(total())}</b></p><div class="fm"><b>Tus datos</b>
+  <label for="fn">Nombre completo</label><input id="fn" autocomplete="name" value="${esc(F.n)}">
+  <label for="ft">Teléfono</label><input id="ft" type="tel" autocomplete="tel" value="${esc(F.t)}">
+  <label for="fa">Dirección y ciudad de entrega</label><input id="fa" autocomplete="street-address" value="${esc(F.a)}">
+  <label for="fx">Notas (opcional)</label><input id="fx" value="${esc(F.x)}"><div id="fe" style="color:var(--bad)"></div></div>
+  <button class="btn p wide" data-a="send">Enviar pedido por WhatsApp</button>`}
+ $('#drw').innerHTML=h;
+}
+function showBk(){$('#bk').classList.toggle('on',$('#drw').classList.contains('on')||$('#qv').classList.contains('on'))}
+function openDrw(){done=null;qvId=null;$('#qv').classList.remove('on');$('#drw').classList.add('on');drw();showBk()}
+function closeAll(){$('#drw').classList.remove('on');$('#qv').classList.remove('on');showBk()}
+function addOne(id,n){const p=P(id);if(!p)return;cart[id]=Math.min(p.stock,(cart[id]||0)+n);shop();bump();toast(p.name+' agregado al carrito')}
+
+root.addEventListener('click',e=>{
+ if(e.target.id==='qv'){closeAll();return}
+ const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,id=b.dataset.id;
+ if(a==='cat'){cat=b.dataset.c;shop()}
+ else if(a==='add')addOne(id,1);
+ else if(a==='cart')openDrw();
+ else if(a==='close')closeAll();
+ else if(a==='qv'){qvId=id;qvN=1;qvr();$('#qv').classList.add('on');showBk()}
+ else if(a==='fav'){fav=fav.includes(id)?fav.filter(x=>x!==id):[...fav,id];ls.set('nube-fav',fav);shop();if(qvId)qvr()}
+ else if(a==='qdec'){qvN=Math.max(1,qvN-1);qvr()}
+ else if(a==='qinc'){qvN++;qvr()}
+ else if(a==='qadd'){addOne(qvId,qvN);qvN=1;qvr()}
+ else if(a==='rmm'){mineList=mineList.filter(x=>x.code!==b.dataset.code);ls.set('tienda-mis',mineList);mine()}
+ else if(a==='go')$('#grid').scrollIntoView({behavior:'smooth'});
+ else if(a==='gotrack')$('#tk').scrollIntoView({behavior:'smooth'});
+ else if(a==='inc'){cart[id]=(cart[id]||0)+1;shop();drw()}
+ else if(a==='dec'){cart[id]=(cart[id]||0)-1;if(cart[id]<=0)delete cart[id];shop();drw()}
+ else if(a==='track'){const c=$('#tc').value.trim().toUpperCase();if(!c)return;looked={c,o:D.orders.find(x=>x.code===c)};mine()}
+ else if(a==='seeorder'){closeAll();looked={c:done.code,o:D.orders.find(x=>x.code===done.code)};mine();$('#tk').scrollIntoView({behavior:'smooth'})}
+ else if(a==='send'){
+  if(!F.n.trim()||!F.t.trim()||!F.a.trim()){$('#fe').textContent='Completa tu nombre, teléfono y dirección.';return}
+  const it=items(),code='PED-'+Math.floor(10000+Math.random()*89999);
+  const text=`Hola, quiero hacer este pedido (${code}):\n`+it.map(({p,n})=>`- ${n} x ${p.name} (${money(n*p.price)})`).join('\n')+`\nTotal: ${money(total())}\nNombre: ${F.n}\nTeléfono: ${F.t}\nDirección: ${F.a}`+(F.x?`\nNotas: ${F.x}`:'');
+  const url=D.wa?`https://wa.me/${D.wa}?text=${encodeURIComponent(text)}`:'';
+  ls.set('tienda-cli',F);mineList.unshift({code,date:new Date().toLocaleDateString('es-PE')});ls.set('tienda-mis',mineList);
+  done={code,text,url};cart={};shop();drw();if(url)window.open(url,'_blank','noopener');
+ }
+});
+root.addEventListener('input',e=>{
+ const k={fn:'n',ft:'t',fa:'a',fx:'x'}[e.target.id];if(k){F[k]=e.target.value;return}
+ if(e.target.id==='q'){q=e.target.value;shop()}
+});
+root.addEventListener('change',e=>{if(e.target.id==='so'){so=e.target.value;shop()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
+let lastS='';
+async function loadData(){try{const r=await fetch('catalogo.json?v='+Date.now(),{cache:'no-store'});const d=await r.json();const s=JSON.stringify(d);if(s!==lastS){lastS=s;Object.assign(D,d);shop()}}catch(e){}}
+shop();loadData();setInterval(loadData,60000);
+
+})(root);
+</script></body></html>
